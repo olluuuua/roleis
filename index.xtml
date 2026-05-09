@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Roleon – Onboarding that drives results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #DBE0EC;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        /* buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: #2683EB;
+            color: white;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary:hover {
+            background-color: #1a6bcc;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #111827;
+            border: 1px solid #A8D3FF;
+        }
+
+        .btn-outline:hover {
+            border-color: #2683EB;
+            background-color: #F9FAFB;
+        }
+
+        /* yellow accent */
+        .accent-yellow {
+            background-color: #FFF546;
+            color: #111827;
+        }
+
+        /* navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #111827;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2683EB;
+        }
+
+        /* hero */
+        .hero {
+            padding: 60px 0 40px 0;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background-color: #FFF546;
+            color: #111827;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #2683EB;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        /* cards */
+        .grid-2, .grid-3 {
+            display: grid;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #DBE0EC;
+            border-radius: 24px;
+            padding: 32px;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            border-color: #A8D3FF;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 20px 0 8px;
+            color: #2683EB;
+        }
+
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #6b7280;
+        }
+
+        /* comparison table */
+        .comparison {
+            background: #F9FAFB;
+            border-radius: 24px;
+            padding: 32px;
+            margin-top: 40px;
+            border: 1px solid #DBE0EC;
+        }
+
+        .comparison-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #DBE0EC;
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .feature {
+            font-weight: 600;
+        }
+
+        .roleon-check {
+            color: #2683EB;
+            font-weight: 700;
+        }
+
+        /* stat highlight block */
+        .stat-highlight {
+            background-color: #FFF546;
+            border-radius: 24px;
+            padding: 32px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .stat-highlight .big-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        /* footer */
+        .footer {
+            background: #DBE0EC;
+            padding: 48px 0;
+            text-align: center;
+            color: #1f2937;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-direction: column;
+            }
+            .hero-grid {
+                flex-direction: column;
+            }
+            .hero-stats {
+                justify-content: space-between;
+            }
+        }
+
+        .provocative {
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-left: 4px solid #2683EB;
+            padding-left: 20px;
+            margin: 32px 0;
+            color: #1f2937;
+            background-color: #F9FAFB;
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .guarantee {
+            background: #A8D3FF;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 32px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="container">
+    <div class="navbar">
+        <div class="logo">
+            <!-- Replace with your logo file name if different -->
+            <img src="roleon logo white bg.png" alt="Roleon" style="max-height: 48px;">
+        </div>
+        <div class="nav-links">
+            <a href="#problems">Problem</a>
+            <a href="#solution">Solution</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#" class="btn btn-outline" style="padding: 8px 20px;">Sign in</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero section -->
+    <section class="hero container">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">Automate or die</div>
+                <h1>Onboarding that <br> actually delivers results</h1>
+                <p style="font-size: 1.2rem; color: #374151; margin-bottom: 1.5rem;">Roleon is an AI platform for SMBs. We don't just train — we make sure tasks get done. <strong>Give your managers back 4 hours per week.</strong></p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#pricing" class="btn btn-primary">Start 14-day trial →</a>
+                    <a href="#solution" class="btn btn-outline">How it works</a>
+                </div>
+                <div class="hero-stats">
+                    <div><span class="stat">-40%</span><div class="stat-label">first-month turnover</div></div>
+                    <div><span class="stat">4-6 wks</span><div class="stat-label">to full productivity (vs 10)</div></div>
+                    <div><span class="stat">87%</span><div class="stat-label">AI overload detection accuracy</div></div>
+                </div>
+            </div>
+            <div style="flex:1; background: #DBE0EC; border-radius: 32px; padding: 40px; text-align: center;">
+                <div style="font-size: 5rem;">⚡</div>
+                <div style="margin-top: 20px; font-weight: 600;">“Manual onboarding is dead. You just haven’t realized it yet.”</div>
+                <div style="margin-top: 16px; color: #4b5563;">— Roleon founder</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Institute Stat Block -->
+    <div class="container">
+        <div class="stat-highlight">
+            <div class="big-number">40%</div>
+            <div style="font-size: 1.4rem; font-weight: 600; margin-top: 8px;">of turnover happens in the first year</div>
+            <p style="margin-top: 16px; max-width: 600px; margin-left: auto; margin-right: auto;">According to the Work Institute (2024), 40% of employee turnover occurs within the first 12 months. Even worse – management-related layoffs jumped from 7.4% (2022) to <strong>9.6% (2024)</strong>. Bad onboarding is bleeding your budget.</p>
+            <div style="margin-top: 16px; font-size: 0.9rem; color: #1f2937;">Roleon cuts this risk by automating structure and early warning.</div>
+        </div>
+    </div>
+
+    <!-- Problems section -->
+    <section id="problems" class="container section">
+        <div style="max-width: 720px;">
+            <h2>You’re losing money while new hires “settle in”</h2>
+            <p style="font-size: 1.2rem; color: #374151;">Up to 35% of new employees quit within the first 90 days. Managers waste 7 hours per week chasing tasks.</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon">😫</div>
+                <h3>No clear tasks</h3>
+                <p>Tasks get lost in chats. Employees say “I didn’t see it” – deadlines burn.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤷</div>
+                <h3>Chaotic feedback</h3>
+                <p>No idea if someone is overloaded, slacking, or burning out. Reaction always late.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💸</div>
+                <h3>Salary without output</h3>
+                <p>You pay 1–2 months while people “ramp up”. That’s charity, not onboarding.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📉</div>
+                <h3>Turnover kills teams</h3>
+                <p>Every early exit means rehiring, demotivation, and project delays.</p>
+            </div>
+        </div>
+        <div class="provocative">
+            “If your onboarding collapses without you – you’re not a leader, you’re a crutch. Roleon fixes that in 3 days.”
+        </div>
+    </section>
+
+    <!-- Solution section -->
+    <section id="solution" class="container section">
+        <h2>How Roleon changes the game</h2>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Clear task tracks</h3>
+                <p>Automated step-by-step roadmap for each new hire. Deadlines, priorities, reminders – no hands-on from you.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h3>AI without surveillance</h3>
+                <p>Activity metrics only – no message reading. 87% accuracy detecting overload.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📱</div>
+                <h3>Notifications only, no dashboards</h3>
+                <p>Managers get 2–3 alerts per week. Everything else runs on autopilot.</p>
+            </div>
+<!-- Блок с изображением интерфейса приложения Roleon -->
+<div class="app-interface" style="text-align: center; margin: 60px 0;">
+    <img 
+        src="interface.png" 
+        alt="Roleon mobile interface" 
+        style="max-width: 100%; height: auto; border-radius: 32px; box-shadow: 0 20px 35px -10px rgba(0,0,0,0.15); border: 1px solid #DBE0EC;">
+    <p style="margin-top: 16px; color: #4b5563; font-size: 0.9rem;">Roleon mobile app – tasks, progress, AI alerts</p>
+</div>
+        </div>
+        <div class="comparison">
+            <h3 style="margin-bottom: 24px;">Roleon vs. the chaos</h3>
+            <div class="comparison-row">
+                <span class="feature">Excel / Trello / chats</span>
+                <span>❌ no proactive reminders</span>
+                <span class="roleon-check">✅ Roleon automates the process</span>
+            </div>
+            <div class="comparison-row">
+                <span class="feature">BambooHR / Personio</span>
+                <span>❌ expensive, complex, for enterprises</span>
+                <span class="roleon-check">✅ from $49/month, setup in 3 days</span>
+            </div>
+            <div class="comparison-row">
+                <span class="feature">Manual manager control</span>
+                <span>❌ 5–7 hours/week</span>
+                <span class="roleon-check">✅ 1–1.5 hours/week, only critical points</span>
+            </div>
+        </div>
+        <div class="guarantee">
+            <p><strong>🔒 Money-back guarantee:</strong> If unfinished tasks don’t drop by 25% within 90 days – we refund you. No questions asked.</p>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="container section">
+        <h2 style="text-align: center;">Pricing that pays for itself in 3 days</h2>
+        <div class="grid-3" style="margin-top: 32px;">
+            <div class="card">
+                <h3>Start</h3>
+                <div class="price">$49 <small>/month</small></div>
+                <p>Up to 10 active employees in onboarding</p>
+                <ul style="margin: 24px 0; list-style: none; padding-left: 0;">
+                    <li>✓ Unlimited tracks</li>
+                    <li>✓ Telegram / Slack integration</li>
+                    <li>✓ Basic analytics</li>
+                </ul>
+                <a href="#" class="btn btn-outline" style="width: 100%; text-align: center;">Choose plan</a>
+            </div>
+            <div class="card" style="border: 2px solid #2683EB;">
+                <h3>Pro</h3>
+                <div class="price">$149 <small>/month</small></div>
+                <p>Up to 50 employees</p>
+                <ul style="margin: 24px 0; list-style: none; padding-left: 0;">
+                    <li>✓ Everything in Start</li>
+                    <li>✓ Jira / Asana / CRM integrations</li>
+                    <li>✓ AI burnout detection</li>
+                    <li>✓ Priority support</li>
+                </ul>
+                <a href="#" class="btn btn-primary" style="width: 100%; text-align: center;">14-day free trial</a>
+            </div>
+            <div class="card">
+                <h3>Corporate</h3>
+                <div class="price">Custom</div>
+                <p>50+ employees, on‑premise, SLA</p>
+                <a href="#" class="btn btn-outline" style="width: 100%; margin-top: 32px; text-align: center;">Contact sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container section" style="text-align: center; background: #A8D3FF; border-radius: 48px; margin-bottom: 48px;">
+        <div style="padding: 48px 24px;">
+            <h2>Automate or die</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 16px auto;">Stop hoping for miracles. Roleon is the ironclad system that drives results.</p>
+            <a href="#" class="btn btn-primary" style="background-color: #111827; color: white;">Launch pilot in 3 days →</a>
+            <p style="margin-top: 24px; font-size: 0.85rem; color: #1f2937;">14 days free. No credit card required.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 Roleon – AI tool, built for business. All rights reserved.</p>
+        <p style="margin-top: 8px;">
+            <a href="#" style="text-decoration: none; color: #1f2937;">Privacy policy</a>  |  
+            <a href="#" style="text-decoration: none; color: #1f2937;">Terms of service</a>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>
